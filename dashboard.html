@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Vault Dashboard Mockup</title>
+    <style>
+        :root {
+            --bg: #07111f;
+            --bg-soft: rgba(11, 25, 44, 0.82);
+            --panel: rgba(8, 19, 35, 0.78);
+            --line: rgba(150, 187, 228, 0.18);
+            --text: #f3f6fb;
+            --muted: #9eb0c7;
+            --accent: #3dd6c6;
+            --accent-2: #f6b44f;
+            --danger: #ff7a7a;
+            --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(61, 214, 198, 0.16), transparent 32%),
+                radial-gradient(circle at bottom right, rgba(246, 180, 79, 0.16), transparent 28%),
+                linear-gradient(145deg, #030914 0%, #07111f 48%, #0f1d31 100%);
+            color: var(--text);
+        }
+
+        .shell {
+            width: min(1200px, calc(100% - 32px));
+            margin: 24px auto;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 20px;
+        }
+
+        .sidebar,
+        .content {
+            backdrop-filter: blur(18px);
+            background: var(--bg-soft);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar {
+            padding: 28px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .brand-badge {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(61, 214, 198, 0.24), rgba(246, 180, 79, 0.24));
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .brand h1,
+        .hero h2,
+        .panel h3 {
+            margin: 0;
+            letter-spacing: -0.04em;
+        }
+
+        .brand p,
+        .hero p,
+        .meta,
+        .small {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .nav {
+            display: grid;
+            gap: 10px;
+        }
+
+        .nav-item {
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1px solid transparent;
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .nav-item.active {
+            border-color: rgba(61, 214, 198, 0.35);
+            background: linear-gradient(135deg, rgba(61, 214, 198, 0.18), rgba(61, 214, 198, 0.08));
+        }
+
+        .status-card {
+            margin-top: auto;
+            padding: 18px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(246, 180, 79, 0.14), rgba(246, 180, 79, 0.04));
+            border: 1px solid rgba(246, 180, 79, 0.2);
+        }
+
+        .content {
+            padding: 26px;
+            display: grid;
+            gap: 20px;
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 16px;
+            padding: 10px 4px 0;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pill {
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 14px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .panel {
+            padding: 22px;
+            border-radius: 24px;
+            border: 1px solid var(--line);
+            background: var(--panel);
+        }
+
+        .panel-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .stat-value {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 700;
+            margin: 12px 0 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.4fr 0.9fr;
+            gap: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 14px 10px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        th {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+        }
+
+        .masked {
+            letter-spacing: 0.18em;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            background: rgba(61, 214, 198, 0.14);
+            color: var(--accent);
+        }
+
+        .audit-list,
+        .activity-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .audit-item,
+        .activity-item {
+            padding: 14px 16px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--line);
+        }
+
+        .activity-item strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .alert {
+            color: var(--danger);
+        }
+
+        .ok {
+            color: var(--accent);
+        }
+
+        @media (max-width: 900px) {
+            .shell {
+                grid-template-columns: 1fr;
+            }
+
+            .stats,
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-badge">V</div>
+                <h1>VaultBoard</h1>
+                <p>A professional UI mockup for the Password Vault Project.</p>
+            </div>
+
+            <nav class="nav">
+                <div class="nav-item active">Dashboard</div>
+                <div class="nav-item">Stored Accounts</div>
+                <div class="nav-item">Security Audit</div>
+                <div class="nav-item">Backup Center</div>
+                <div class="nav-item">Settings</div>
+            </nav>
+
+            <div class="status-card">
+                <div class="small">Master Lock</div>
+                <h3>Protected Session</h3>
+                <p class="meta">Hidden input enabled, salted storage active, local vault locked behind master authentication.</p>
+            </div>
+        </aside>
+
+        <main class="content">
+            <section class="hero">
+                <div>
+                    <p class="small">Security overview</p>
+                    <h2>Local Password Vault Dashboard</h2>
+                    <p class="meta">A clean business-style interface showing vault health, entry coverage, and recent security activity.</p>
+                </div>
+                <div class="hero-badges">
+                    <span class="pill">Masked Input</span>
+                    <span class="pill">Salted Records</span>
+                    <span class="pill">XOR Demo Encryption</span>
+                </div>
+            </section>
+
+            <section class="stats">
+                <article class="panel">
+                    <div class="small">Stored entries</div>
+                    <div class="stat-value">24</div>
+                    <div class="meta">Personal, academic, and work credentials inside one local vault.</div>
+                </article>
+                <article class="panel">
+                    <div class="small">Weak password alerts</div>
+                    <div class="stat-value alert">03</div>
+                    <div class="meta">Three records should be upgraded to stronger passphrases this week.</div>
+                </article>
+                <article class="panel">
+                    <div class="small">Last backup</div>
+                    <div class="stat-value">Today</div>
+                    <div class="meta">Latest secure export completed at 14:35 with integrity check passed.</div>
+                </article>
+            </section>
+
+            <section class="grid">
+                <article class="panel">
+                    <div class="panel-top">
+                        <div>
+                            <p class="small">Saved accounts</p>
+                            <h3>Vault Entries</h3>
+                        </div>
+                        <span class="tag">Encrypted at rest</span>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Website</th>
+                                <th>Username</th>
+                                <th>Password</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>github.com</td>
+                                <td>taha.dev</td>
+                                <td class="masked">************</td>
+                                <td><span class="tag">Strong</span></td>
+                            </tr>
+                            <tr>
+                                <td>university.edu</td>
+                                <td>student_2048</td>
+                                <td class="masked">**********</td>
+                                <td><span class="tag">Updated</span></td>
+                            </tr>
+                            <tr>
+                                <td>bank-portal.com</td>
+                                <td>taha.secure</td>
+                                <td class="masked">**************</td>
+                                <td><span class="tag">Protected</span></td>
+                            </tr>
+                            <tr>
+                                <td>streambox.app</td>
+                                <td>watchlist_user</td>
+                                <td class="masked">********</td>
+                                <td><span class="tag">Review</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-top">
+                        <div>
+                            <p class="small">Security audit</p>
+                            <h3>Current Checks</h3>
+                        </div>
+                        <span class="tag ok">Healthy</span>
+                    </div>
+                    <div class="audit-list">
+                        <div class="audit-item">
+                            <strong class="ok">Hidden master-password input active</strong>
+                            <div class="meta">The login field masks typed characters to reduce shoulder-surfing risk.</div>
+                        </div>
+                        <div class="audit-item">
+                            <strong class="ok">Salt attached before encryption</strong>
+                            <div class="meta">Every password record uses a random salt before XOR processing and file save.</div>
+                        </div>
+                        <div class="audit-item">
+                            <strong class="alert">3 passwords need rotation</strong>
+                            <div class="meta">Records under 12 characters or reused across services should be changed.</div>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="panel">
+                <div class="panel-top">
+                    <div>
+                        <p class="small">Recent activity</p>
+                        <h3>Vault Timeline</h3>
+                    </div>
+                    <span class="tag">Local only</span>
+                </div>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <strong>Master password verified</strong>
+                        <div class="meta">User session unlocked successfully with masked input and salted verification.</div>
+                    </div>
+                    <div class="activity-item">
+                        <strong>New account added</strong>
+                        <div class="meta">A new website credential was validated, salted, encrypted, and queued for save.</div>
+                    </div>
+                    <div class="activity-item">
+                        <strong>Data file health check complete</strong>
+                        <div class="meta">Missing-file protection and invalid-record skipping keep the vault stable at startup.</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
